@@ -1,0 +1,181 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Vazirmatn", ui-sans-serif, system-ui, Tahoma, sans-serif;
+  --color-up: #34d399;
+  --color-down: #fb7185;
+  --color-acc: #22d3ee;
+}
+
+html {
+  color-scheme: dark;
+}
+
+html, body, #root {
+  min-height: 100%;
+}
+
+body {
+  margin: 0;
+  background-color: #05070d;
+  color: #e6edf7;
+  font-family: "Vazirmatn", Tahoma, system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+}
+
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  background:
+    radial-gradient(900px 480px at 85% -10%, rgba(34, 211, 238, 0.13), transparent 60%),
+    radial-gradient(800px 500px at 10% 0%, rgba(167, 139, 250, 0.12), transparent 60%),
+    radial-gradient(1000px 600px at 50% 110%, rgba(16, 185, 129, 0.07), transparent 60%),
+    #05070d;
+}
+
+/* ------------------------------------------------------------------ layout */
+@layer components {
+.panel {
+  background: linear-gradient(180deg, rgba(16, 24, 42, 0.92), rgba(9, 15, 28, 0.94));
+  border: 1px solid rgba(148, 163, 184, 0.11);
+  border-radius: 1rem;
+  box-shadow: 0 10px 30px -18px rgba(0, 0, 0, 0.8), inset 0 1px 0 rgba(255, 255, 255, 0.03);
+}
+
+.panel-soft {
+  background: rgba(13, 20, 36, 0.65);
+  border: 1px solid rgba(148, 163, 184, 0.09);
+  border-radius: 0.85rem;
+}
+
+.glow-line {
+  background: linear-gradient(90deg, transparent, rgba(34, 211, 238, 0.55), rgba(167, 139, 250, 0.55), transparent);
+  height: 1px;
+}
+
+.num {
+  font-variant-numeric: tabular-nums;
+  direction: ltr;
+  unicode-bidi: isolate;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  letter-spacing: -0.01em;
+}
+
+.inp {
+  width: 100%;
+  background: rgba(7, 12, 24, 0.85);
+  border: 1px solid rgba(148, 163, 184, 0.16);
+  border-radius: 0.7rem;
+  padding: 0.55rem 0.8rem;
+  color: #e6edf7;
+  font-size: 0.85rem;
+  outline: none;
+  transition: border-color 0.15s, box-shadow 0.15s;
+}
+.inp:focus {
+  border-color: rgba(34, 211, 238, 0.6);
+  box-shadow: 0 0 0 3px rgba(34, 211, 238, 0.12);
+}
+.inp::placeholder { color: #5b6b84; }
+
+select.inp option {
+  background: #0b1220;
+  color: #e6edf7;
+}
+
+.chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  padding: 0.2rem 0.55rem;
+  border-radius: 999px;
+  font-size: 0.7rem;
+  line-height: 1.2;
+  border: 1px solid transparent;
+  white-space: nowrap;
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.4rem;
+  border-radius: 0.7rem;
+  padding: 0.5rem 0.95rem;
+  font-size: 0.82rem;
+  font-weight: 600;
+  border: 1px solid rgba(148, 163, 184, 0.16);
+  background: rgba(18, 27, 46, 0.85);
+  color: #dbe6f5;
+  transition: all 0.15s;
+  cursor: pointer;
+}
+.btn:hover { border-color: rgba(34, 211, 238, 0.45); background: rgba(23, 35, 60, 0.9); }
+.btn:disabled { opacity: 0.55; cursor: default; }
+
+.btn-primary {
+  background: linear-gradient(135deg, #0ea5b7, #0891b2 45%, #7c3aed);
+  border-color: transparent;
+  color: #fff;
+  box-shadow: 0 8px 24px -10px rgba(34, 211, 238, 0.55);
+}
+.btn-primary:hover { filter: brightness(1.1); background: linear-gradient(135deg, #0ea5b7, #0891b2 45%, #7c3aed); border-color: transparent; }
+}
+
+/* ---------------------------------------------------------------- scroll */
+* {
+  scrollbar-width: thin;
+  scrollbar-color: rgba(100, 116, 139, 0.45) transparent;
+}
+*::-webkit-scrollbar { width: 7px; height: 7px; }
+*::-webkit-scrollbar-thumb { background: rgba(100, 116, 139, 0.4); border-radius: 999px; }
+*::-webkit-scrollbar-track { background: transparent; }
+
+/* ------------------------------------------------------------- animations */
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+.fade-up { animation: fadeUp 0.35s ease both; }
+
+@keyframes pulseDot {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(52, 211, 153, 0.55); }
+  70% { box-shadow: 0 0 0 7px rgba(52, 211, 153, 0); }
+}
+.live-dot { animation: pulseDot 1.8s infinite; }
+
+@keyframes flashUp {
+  0% { background-color: rgba(52, 211, 153, 0.16); }
+  100% { background-color: transparent; }
+}
+@keyframes flashDown {
+  0% { background-color: rgba(251, 113, 133, 0.16); }
+  100% { background-color: transparent; }
+}
+
+@keyframes shimmer {
+  0% { background-position: -400px 0; }
+  100% { background-position: 400px 0; }
+}
+.skeleton {
+  background: linear-gradient(90deg, rgba(30, 41, 59, 0.5), rgba(51, 65, 85, 0.65), rgba(30, 41, 59, 0.5));
+  background-size: 800px 100%;
+  animation: shimmer 1.4s infinite linear;
+  border-radius: 0.6rem;
+}
+
+@keyframes newSignal {
+  0% { box-shadow: 0 0 0 0 rgba(34, 211, 238, 0.65); }
+  100% { box-shadow: 0 0 0 14px rgba(34, 211, 238, 0); }
+}
+.signal-new { animation: newSignal 1.6s ease-out 1; }
+
+/* ---------------------------------------------------------------- helpers */
+.ltr { direction: ltr; }
+.no-scrollbar::-webkit-scrollbar { display: none; }
+.no-scrollbar { scrollbar-width: none; }
+
+.tabular { font-variant-numeric: tabular-nums; }
